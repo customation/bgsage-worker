@@ -1,0 +1,16 @@
+{
+  "MessageId": "aaaaaaaa-1111-4111-8111-aaaaaaaa1111",
+  "CorrelationId": "bbbbbbbb-2222-4222-8222-bbbbbbbb2222",
+  "CausationId": "cccccccc-3333-4333-8333-cccccccc3333",
+  "UserId": "dddddddd-4444-4444-8444-dddddddd4444",
+  "Timestamp": "2026-07-13T10:20:30.123456Z",
+  "TenantId": "eeeeeeee-5555-4555-8555-eeeeeeee5555",
+  "GnubgPositionId": "4HPwATDgc/ABMA",
+  "GnubgMatchId": "cAgAAAAAAAAA",
+  "EngineId": 30,
+  "Plies": 3,
+  "MatchId": "ffffffff-6666-4666-8666-ffffffff6666",
+  "Dice1": 3,
+  "Dice2": 1,
+  "Move": "8/5 6/5"
+}
