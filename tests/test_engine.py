@@ -22,6 +22,7 @@ from bgsage_worker.gnubg_ids import (
     CUBE_OWNER_CENTERED,
     MatchContext,
     encode_match_id,
+    encode_position_id,
 )
 
 STARTING_POSITION_ID = "4HPwATDgc/ABMA"
@@ -90,6 +91,17 @@ class TestEvaluateCube:
             event.take_equity - event.no_double_equity, abs=1e-9)
         assert event.our_win_prob is not None and 0.4 < event.our_win_prob < 0.6
         assert event.opp_win_prob is None
+
+    def test_money_game_can_recommend_double(self, engine):
+        """Regression (prod bug 2026-07-18): can_double_match reads
+        away 0/0 as a dead cube (away1 <= cube_value), so the may_double
+        guard vetoed EVERY money-game Double. A symmetric short bearoff
+        race with the roller on turn is a textbook money double."""
+        board = [0, 3, 4, 4, 2, 2] + [0] * 14 + [-3, -4, -4, -2, -2, 0]
+        event = engine.evaluate_cube(EvaluateCube.model_validate(
+            _base_fields(GnubgPositionId=encode_position_id(board))))
+        assert event.success
+        assert event.recommended_action == CubeAction.DOUBLE
 
 
 class TestEvaluateMoves:

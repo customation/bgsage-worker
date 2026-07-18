@@ -1,6 +1,6 @@
 [project]
 name = "bgsage-worker"
-version = "0.1.0"
+version = "0.1.1"
 description = "Open Sage (bgsage) backgammon evaluation worker for an SQS/SNS evaluation bus"
 readme = "README.md"
 license = "AGPL-3.0-or-later"

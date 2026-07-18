@@ -362,10 +362,15 @@ class BgSageEngine:
 
         # Doubling legality mirrors gnubg's NotAvailable -> NoDouble: a
         # mover who cannot legally turn the cube never gets a Double row,
-        # whatever the equities say.
-        may_double = context.cube_owner != CUBE_OWNER_OPPONENT and can_double_match(
-            context.away1, context.away2, context.cube_value,
-            context.cube_owner, context.crawford)
+        # whatever the equities say. can_double_match is a MATCH-PLAY rule
+        # (its away1 <= cube_value dead-cube test reads away1=0 money games
+        # as dead cubes and vetoed every money Double); in money play the
+        # only legality question is ownership.
+        may_double = context.cube_owner != CUBE_OWNER_OPPONENT and (
+            (context.away1 == 0 and context.away2 == 0)
+            or can_double_match(
+                context.away1, context.away2, context.cube_value,
+                context.cube_owner, context.crawford))
         action = CubeAction.DOUBLE if (may_double and result.should_double) else CubeAction.NO_DOUBLE
         # Too good: the optimal action is to play on for the gammon —
         # doubling is wrong only because cashing (+1) is worth less than
