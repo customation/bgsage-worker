@@ -269,6 +269,14 @@ class BgSageEngine:
                 f"Engine {engine_id} is not configured on this worker "
                 f"(configured: {sorted(self._catalog.engines)})")
         level, effective_plies = spec.resolve_level(plies)
+        # The worker's Recv line carries the engine id the caller asked for;
+        # this is what that id actually became. The two are the pair that can
+        # silently diverge — a command's Plies=0 means "engine default", and
+        # BGSAGE_ENGINES is a deployment artifact that can disagree with the
+        # evaluation_engine rows it mirrors. Without this, a wrong-parity cube
+        # (engine 30 is bgsage at 2 plies, XG counting) is invisible in prod.
+        log.info("Level engine=%s requested_plies=%s -> level=%s stamped_plies=%s",
+                 engine_id, plies, level, effective_plies)
         return spec, level, effective_plies
 
     # ------------------------------------------------------------------
