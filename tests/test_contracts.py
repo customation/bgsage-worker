@@ -92,3 +92,22 @@ def test_event_serialization_reproduces_fixture(fixture, model):
     event = model.model_validate_json(_load(fixture))
     actual = json.loads(to_wire_json(event))
     assert actual == expected
+
+
+def test_wire_names_match_shared_fixture():
+    names = json.loads((Path(__file__).parent / "fixtures" / "wire-names.json").read_text(encoding="utf-8"))
+    from bgsage_worker import contracts
+
+    assert sorted(contracts.COMMAND_TYPES) == sorted(
+        names["commands"] + [contracts.LEGACY_COMMAND_NAMESPACE + n for n in names["commands"]]
+    )
+    assert sorted(m.__name__ for m in contracts.EVENT_TYPE_BY_MODEL) == sorted(names["events"])
+    assert sorted(contracts.EVENT_TYPE_BY_MODEL.values()) == sorted(names["events"])
+
+
+def test_legacy_full_command_name_still_decodes():
+    from bgsage_worker.envelope import decode_message
+
+    body = (Path(__file__).parent / "fixtures" / "EvaluatePosition.json").read_text(encoding="utf-8")
+    result = decode_message(body, {ATTR_MESSAGE_TYPE: "GammonBase.Evaluation.Commands.EvaluatePosition"})
+    assert result.error is None and isinstance(result.command, EvaluatePosition)

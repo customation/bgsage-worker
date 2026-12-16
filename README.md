@@ -15,10 +15,10 @@ each with a result event:
 
 | Command (`MessageType` attribute)                  | Result event                                     |
 |----------------------------------------------------|--------------------------------------------------|
-| `GammonBase.Evaluation.Commands.EvaluatePosition`  | `GammonBase.Evaluation.Events.PositionEvaluated` |
-| `GammonBase.Evaluation.Commands.EvaluateCube`      | `GammonBase.Evaluation.Events.CubeEvaluated`     |
-| `GammonBase.Evaluation.Commands.EvaluateMoves`     | `GammonBase.Evaluation.Events.MovesEvaluated`    |
-| `GammonBase.Evaluation.Commands.AnalyzeMove`       | `GammonBase.Evaluation.Events.MoveAnalyzed`      |
+| `EvaluatePosition`  | `PositionEvaluated` |
+| `EvaluateCube`      | `CubeEvaluated`     |
+| `EvaluateMoves`     | `MovesEvaluated`    |
+| `AnalyzeMove`       | `MoveAnalyzed`      |
 
 Positions arrive as 14-character GnuBG Position IDs and match context as
 12-character GnuBG Match IDs; the worker decodes both at its edge

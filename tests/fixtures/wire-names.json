@@ -1,0 +1,4 @@
+{
+  "commands": ["EvaluatePosition", "EvaluateCube", "EvaluateMoves", "AnalyzeMove"],
+  "events": ["PositionEvaluated", "CubeEvaluated", "MovesEvaluated", "MoveAnalyzed"]
+}

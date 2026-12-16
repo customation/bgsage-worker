@@ -25,17 +25,24 @@ from pydantic import BaseModel, ConfigDict, Field
 # Message-type names (SQS/SNS MessageType attribute values)
 # ---------------------------------------------------------------------------
 
-# Full .NET type names — the publisher stamps typeof(T).FullName and the
-# consumer dispatches on it. These strings ARE the contract.
-COMMAND_TYPE_EVALUATE_POSITION = "GammonBase.Evaluation.Commands.EvaluatePosition"
-COMMAND_TYPE_EVALUATE_CUBE = "GammonBase.Evaluation.Commands.EvaluateCube"
-COMMAND_TYPE_EVALUATE_MOVES = "GammonBase.Evaluation.Commands.EvaluateMoves"
-COMMAND_TYPE_ANALYZE_MOVE = "GammonBase.Evaluation.Commands.AnalyzeMove"
+# Wire names are the SIMPLE .NET type name (Customation.Messaging 1.2+ resolves
+# messages by it; the web publisher stamps IMessageTypeRegistry.NameOf). These
+# strings ARE the contract; tests/fixtures/wire-names.json pins them and the
+# GammonBase repository pins the same list.
+COMMAND_TYPE_EVALUATE_POSITION = "EvaluatePosition"
+COMMAND_TYPE_EVALUATE_CUBE = "EvaluateCube"
+COMMAND_TYPE_EVALUATE_MOVES = "EvaluateMoves"
+COMMAND_TYPE_ANALYZE_MOVE = "AnalyzeMove"
 
-EVENT_TYPE_POSITION_EVALUATED = "GammonBase.Evaluation.Events.PositionEvaluated"
-EVENT_TYPE_CUBE_EVALUATED = "GammonBase.Evaluation.Events.CubeEvaluated"
-EVENT_TYPE_MOVES_EVALUATED = "GammonBase.Evaluation.Events.MovesEvaluated"
-EVENT_TYPE_MOVE_ANALYZED = "GammonBase.Evaluation.Events.MoveAnalyzed"
+EVENT_TYPE_POSITION_EVALUATED = "PositionEvaluated"
+EVENT_TYPE_CUBE_EVALUATED = "CubeEvaluated"
+EVENT_TYPE_MOVES_EVALUATED = "MovesEvaluated"
+EVENT_TYPE_MOVE_ANALYZED = "MoveAnalyzed"
+
+# Pre-1.2 publishers stamped the CLR full name. Commands still in flight from
+# old web pods during a rollout are accepted under those names; results are
+# only ever published under the simple names above.
+LEGACY_COMMAND_NAMESPACE = "GammonBase.Evaluation.Commands."
 
 
 # ---------------------------------------------------------------------------
@@ -139,6 +146,10 @@ COMMAND_TYPES = {
     COMMAND_TYPE_EVALUATE_MOVES: EvaluateMoves,
     COMMAND_TYPE_ANALYZE_MOVE: AnalyzeMove,
 }
+
+COMMAND_TYPES.update(
+    {LEGACY_COMMAND_NAMESPACE + name: model for name, model in list(COMMAND_TYPES.items())}
+)
 
 
 # ---------------------------------------------------------------------------
