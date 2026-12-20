@@ -43,8 +43,8 @@ consuming application.
 
 Long rollouts are protected by a visibility-timeout heartbeat, duplicate
 concurrent questions coalesce onto one engine run, and analyzers are
-constructed once at startup (weights load from the bgsage wheel; the
-stage9 model and bearoff database ship inside it).
+constructed once at startup (the model loads from the bgsage wheel, which
+ships it: Stage 13, the direct cubeful network, since bgsage 3.0).
 
 ## Configuration
 
@@ -72,8 +72,7 @@ answered with a failure event, never guessed.
 
 * Python >= 3.10 on x86-64 with AVX2 (the published bgsage wheels are
   built with AVX2; any current server CPU qualifies) or an Apple Silicon
-  mac. Model weights and the bearoff database ship inside the bgsage
-  wheel — nothing to download.
+  mac. The model ships inside the bgsage wheel — nothing to download.
 * Roughly 1 GiB of memory with analyzers for several evaluation levels
   warm; size container requests accordingly.
 
